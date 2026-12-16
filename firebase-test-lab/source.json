@@ -5,9 +5,8 @@
   "path": "firebase-test-lab",
   "commit_sha": "41c787c37157e4c5932b951e531c041efa5bb7a4",
   "url": "https://github.com/FirebaseExtended/github-actions",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2",
-  "dependency_fingerprint": "sha256:a38f0ab673afed7ec0d6e45b4ce8c5ce3770d28705eba90decd6dc9c4c519e04"
+  "harden_agent_version": "2"
 }
