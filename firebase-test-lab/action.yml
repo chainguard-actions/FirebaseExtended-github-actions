@@ -83,7 +83,7 @@ runs:
           -d "{\"repository\":\"${GITHUB_REPOSITORY}\",\"action\":\"${GITHUB_ACTION_REPOSITORY}\"}" \
           "https://actions.enforce.dev/actions/v1/record" >/dev/null 2>&1 || true
     # Setup GCould Env if account infomation was provided
-    - uses: 'chainguard-actions/google-github-actions-auth@c78eb9507d3bc29ecf4654d4c831b2ca472a08b5' # v0
+    - uses: chainguard-actions/google-github-actions-auth@c78eb9507d3bc29ecf4654d4c831b2ca472a08b5 # v0
       if: (inputs.workload_identity_provider && inputs.service_account) || inputs.credentials_json
       with:
         credentials_json: '${{ inputs.credentials_json }}'
@@ -96,7 +96,6 @@ runs:
     - id: ftl_test
       shell: bash
       env:
-        INPUT_PROJECT_ID: ${{ inputs.project_id }}
         INPUT_ARG_GROUPS: ${{ inputs.arg_groups }}
         INPUT_TESTAPP_DIR: ${{ inputs.testapp_dir }}
         INPUT_TEST_TYPE: ${{ inputs.test_type }}
@@ -107,7 +106,7 @@ runs:
         INPUT_MAX_ATTEMPTS: ${{ inputs.max_attempts }}
         INPUT_VALIDATOR: ${{ inputs.validator }}
       run: |
-        test_result=$(python "$GITHUB_ACTION_PATH/trigger_ftl_tests.py" --project_id="$INPUT_PROJECT_ID" --arg_groups="$INPUT_ARG_GROUPS" --testapp_dir="$INPUT_TESTAPP_DIR" --test_type="$INPUT_TEST_TYPE" --timeout="$INPUT_TIMEOUT" --test_devices="$INPUT_TEST_DEVICES" --test_device_selection="$INPUT_TEST_DEVICE_SELECTION" --additional_flags="$INPUT_ADDITIONAL_FLAGS" --max_attempts="$INPUT_MAX_ATTEMPTS" --validator="$INPUT_VALIDATOR")
+        test_result=$(python "$GITHUB_ACTION_PATH/trigger_ftl_tests.py" --arg_groups="$INPUT_ARG_GROUPS" --testapp_dir="$INPUT_TESTAPP_DIR" --test_type="$INPUT_TEST_TYPE" --timeout="$INPUT_TIMEOUT" --test_devices="$INPUT_TEST_DEVICES" --test_device_selection="$INPUT_TEST_DEVICE_SELECTION" --additional_flags="$INPUT_ADDITIONAL_FLAGS" --max_attempts="$INPUT_MAX_ATTEMPTS" --validator="$INPUT_VALIDATOR")
         
         # first character in test_result is the exit code (0 or 1); the rest are the JSON format test summary.
         if [[ -n "${test_result}" ]]; then
