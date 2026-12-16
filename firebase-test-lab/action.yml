@@ -109,11 +109,12 @@ runs:
         test_result=$(python "$GITHUB_ACTION_PATH/trigger_ftl_tests.py" --arg_groups="$INPUT_ARG_GROUPS" --testapp_dir="$INPUT_TESTAPP_DIR" --test_type="$INPUT_TEST_TYPE" --timeout="$INPUT_TIMEOUT" --test_devices="$INPUT_TEST_DEVICES" --test_device_selection="$INPUT_TEST_DEVICE_SELECTION" --additional_flags="$INPUT_ADDITIONAL_FLAGS" --max_attempts="$INPUT_MAX_ATTEMPTS" --validator="$INPUT_VALIDATOR")
         
         # first character in test_result is the exit code (0 or 1); the rest are the JSON format test summary.
-        if [[ ! -z ${test_result} ]]; then
-          summary=$(echo ${test_result:2})
-          safe_summary=$(printf '%s' "$summary" | tr -d '\n\r')
+        if [[ -n "${test_result}" ]]; then
+          summary="${test_result:2}"
+          # upstream's unquoted echo turned newlines into spaces; keep the value on one line
+          safe_summary=$(printf '%s' "$summary" | tr '\n\r' '  ')
           echo "test_summary=$safe_summary" >> "$GITHUB_OUTPUT"
-          exit $(echo ${test_result:0:1})
+          exit "${test_result:0:1}"
         else
           exit 1
         fi
